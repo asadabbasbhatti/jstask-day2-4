@@ -1,17 +1,32 @@
-let modeBtn=document.querySelector("#mode");
-let body =document.querrySelector("body");
-let currMode="light";
-modeBtn.addEventListener("click", () => {
-  if (currMode === "light") {
-    currMode="dark";
-    body.classList.add("dark");
-        body.classList.remove("light");
-    }
-    else{
+function getData(dataId) {
+  return new Promise((resolve,reject) => {
+    setTimeout(() => {
+      console.log("data",dataId);
+      resolve( "success" );
+    }, 3000);
+  });
+}
+//Promise Chan
+console.log("getting data 1")
+getData(1)
+.then((res)=>{
+    return getData(2);
+})
 
-    currMode ="light";
-    body.classList.add("light");
-    body.classList.remove("dark");
-    }
-console.log(currModeMode);
+console.log("getting data 2")
+.then((res)=>{
+    return getData(3);
+})
+.then((res)=>{
+    console.log(res);
 });
+
+//asyncawait
+async function getAllData(){
+    console.log("getting data1....");
+    await getData(1);
+    console.log("getting data2....");
+    await getData(2);
+    console.log("getting data3....");
+    await getData(3);
+}
