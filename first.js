@@ -1,32 +1,11 @@
-function getData(dataId) {
-  return new Promise((resolve,reject) => {
-    setTimeout(() => {
-      console.log("data",dataId);
-      resolve( "success" );
-    }, 3000);
-  });
-}
-//Promise Chan
-console.log("getting data 1")
-getData(1)
-.then((res)=>{
-    return getData(2);
-})
-
-console.log("getting data 2")
-.then((res)=>{
-    return getData(3);
-})
-.then((res)=>{
-    console.log(res);
-});
-
-//asyncawait
-async function getAllData(){
-    console.log("getting data1....");
-    await getData(1);
-    console.log("getting data2....");
-    await getData(2);
-    console.log("getting data3....");
-    await getData(3);
-}
+const URL ="https://catfact.ninja/fact";
+const factPara=documents.querySelector("#fact");
+const btn =document.querySelector("#btn");
+btn.addEventListener
+const getFacts=async()=>{
+    console.log("getting data.......");
+    let response=await fetch(URL);
+    console.log(response);//JSON format
+    let data=await response.json();
+    factPara.innerText=data[0].text;
+};
